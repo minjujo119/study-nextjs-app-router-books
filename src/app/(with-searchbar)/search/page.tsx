@@ -12,15 +12,15 @@ async function SearchResult({ q }: { q: string }) {
     { cache: "force-cache" },
   );
 
-  if (!response.ok) {
-    return <div>내용을 불러오는데 오류가 발생했습니다.</div>;
-  }
+  // if (!response.ok) {
+  //   return <div>내용을 불러오는데 오류가 발생했습니다.</div>;
+  // }
 
-  const serchBooks: BookData[] = await response.json();
+  const searchBooks: BookData[] = await response.json();
 
   return (
     <div>
-      {serchBooks.map((book) => (
+      {searchBooks.map((book) => (
         <BookItem key={book.id} {...book} />
       ))}
     </div>

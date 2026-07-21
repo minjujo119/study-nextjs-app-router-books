@@ -4,11 +4,14 @@ import style from "./layout.module.css";
 import { BookData } from "@/types";
 
 async function Footer() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_SERVER_URL}/book`, {
-    cache: "force-cache",
-  });
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_SERVER_URL_FOOTER}/book`,
+    {
+      cache: "force-cache",
+    },
+  );
   if (!res.ok) {
-    return <div>오류발생</div>;
+    return <div>layout.tsx의 Footer 컴포넌트 오류 발생</div>;
   }
   const books: BookData[] = await res.json();
   const bookCount = books.length;
