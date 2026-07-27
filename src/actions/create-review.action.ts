@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath, revalidateTag } from "next/cache";
+
 export async function createReviewAction(formData: FormData) {
   // FormData 원래 타입은 FormDataEntryValue | null이기 때문에 값이 있으면 문자열로 바꿔주기(?.toString)
   const bookId = formData.get("bookId")?.toString();
@@ -17,7 +19,11 @@ export async function createReviewAction(formData: FormData) {
       { method: "POST", body: JSON.stringify({ bookId, content, author }) },
     );
 
-    console.log(response.status, response.text());
+    console.log(response.status);
+
+    // 댓글작성 후 리스트 새로고침하기
+    // revalidatePath(`/book/${bookId}`);
+    revalidateTag(`review-list-${bookId}`);
   } catch (err) {
     console.error(err);
     return;
