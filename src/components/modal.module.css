@@ -1,0 +1,13 @@
+.modal {
+  width: 80%;
+  max-width: 500px;
+  max-height: 90svh;
+  margin-top: 20px;
+  border-radius: 20px;
+  border: none;
+  scrollbar-width: 0;
+}
+
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
