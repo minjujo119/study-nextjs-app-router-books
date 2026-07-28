@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function createReviewAction(_: any, formData: FormData) {
   // FormData 원래 타입은 FormDataEntryValue | null이기 때문에 값이 있으면 문자열로 바꿔주기(?.toString)
