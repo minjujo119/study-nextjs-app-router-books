@@ -31,7 +31,7 @@ async function AllBooks() {
   );
 }
 async function RecoBooks() {
-  await delay(3000);
+  await delay(2000);
 
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_SERVER_URL}/book/random`,
