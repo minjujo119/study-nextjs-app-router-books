@@ -7,6 +7,39 @@ import Image from "next/image";
 
 // export const dynamicParams = false;
 
+// 메타데이터에서 api호출하고, 또 컴포넌트에서도 동일 api를 호출하고 있지만 문제가 되지 않음.
+// Next의 리퀘스트 메모이제이션이라는 기능이 동일 api 중복 호출을 막아주기 때문
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_SERVER_URL}/book/${id}`,
+  );
+
+  if (!response.ok) {
+    throw new Error(response.statusText);
+  }
+
+  const book = await response.json();
+
+  const { title, subTitle, description, author, publisher, coverImgUrl } = book;
+
+  return {
+    title: `${title} | 민주의 한입북스`,
+    description: `${description}`,
+    openGraph: {
+      title: `${title} | 민주의 한입북스`,
+      description: `${description}`,
+      images: [coverImgUrl],
+    },
+  };
+}
+
 export function generateStaticParams() {
   return [{ id: "1" }, { id: "2" }, { id: "3" }];
 }

@@ -2,7 +2,27 @@ import BookItem from "@/components/book-item";
 import BookListSkeleton from "@/components/skeleton/book-list-skeleton";
 import { BookData } from "@/types";
 import { delay } from "@/util/delay";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+// SEO를 위해 메타데이터 설정
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}): Promise<Metadata> {
+  const { q } = await searchParams;
+
+  return {
+    title: `${q} : 민주의 한입북스 검색`,
+    description: `${q}의 검색 결과 입니다`,
+    openGraph: {
+      title: `${q} : 민주의 한입북스 검색`,
+      description: `${q}의 검색 결과 입니다`,
+      images: ["/thumbnail.png"],
+    },
+  };
+}
 
 async function SearchResult({ q }: { q: string }) {
   await delay(1500);

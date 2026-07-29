@@ -4,9 +4,21 @@ import { BookData } from "@/types";
 import { delay } from "@/util/delay";
 import { Suspense } from "react";
 import BookListSkeleton from "@/components/skeleton/book-list-skeleton";
+import { Metadata } from "next";
 
 // Suspence를 사용하기 위해 static인 페이지를 동적페이지로 바꿔주기
 export const dynamic = "force-dynamic";
+
+// SEO를 위해 메타데이터 설정
+export const metadata: Metadata = {
+  title: "민주의 한입북스",
+  description: "한입북스에 등록된 도서를 만나보세요",
+  openGraph: {
+    title: "민주의 한입북스",
+    description: "한입북스에 등록된 도서를 만나보세요",
+    images: ["/thumbnail.png"],
+  },
+};
 
 async function AllBooks() {
   await delay(1500);
