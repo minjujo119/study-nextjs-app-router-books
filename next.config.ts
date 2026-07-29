@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
       fullUrl: true,
     },
   },
+  images: {
+    remotePatterns: [new URL("https://shopping-phinf.pstatic.net/**")],
+  },
 };
 
 export default nextConfig;
