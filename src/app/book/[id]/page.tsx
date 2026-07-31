@@ -6,6 +6,18 @@ import ReviewEditor from "@/components/review-editor";
 import Image from "next/image";
 
 // export const dynamicParams = false;
+export async function generateStaticParams() {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_SERVER_URL}/book`,
+  );
+
+  if (!response.ok) {
+    throw new Error(response.statusText);
+  }
+
+  const books: BookData[] = await response.json();
+  return books.map((book) => ({ id: `${book.id.toString()}` }));
+}
 
 // 메타데이터에서 api호출하고, 또 컴포넌트에서도 동일 api를 호출하고 있지만 문제가 되지 않음.
 // Next의 리퀘스트 메모이제이션이라는 기능이 동일 api 중복 호출을 막아주기 때문
@@ -38,10 +50,6 @@ export async function generateMetadata({
       images: [coverImgUrl],
     },
   };
-}
-
-export function generateStaticParams() {
-  return [{ id: "1" }, { id: "2" }, { id: "3" }];
 }
 
 // 도서 정보 부분은 컴포넌트로 분리
